@@ -1,0 +1,38 @@
+{
+  "name": "Warm Editorial System Atlas",
+  "version": "2.0.0",
+  "darkModeSelector": ".dark",
+  "tokens": {
+    "light": {
+      "bg": "#F7F7F4",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F0F1ED",
+      "ink": "#19211E",
+      "muted": "#66716B",
+      "line": "#DFE3DC",
+      "accent": "#245C4B",
+      "accentSoft": "#E8EFE9"
+    },
+    "dark": {
+      "bg": "#111713",
+      "surface": "#171F19",
+      "surfaceMuted": "#202A22",
+      "ink": "#ECF1EA",
+      "muted": "#A3AFA4",
+      "line": "#2B392E",
+      "accent": "#A6D6AE",
+      "accentSoft": "#263A2B"
+    }
+  },
+  "typography": {
+    "sans": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", system-ui, sans-serif",
+    "mono": "\"JetBrains Mono\", Consolas, Menlo, monospace",
+    "serif": "\"Instrument Serif\", Georgia, serif",
+    "forbiddenFonts": ["Inter"]
+  },
+  "layout": {
+    "maxWidth": "1160px",
+    "minTouchTargetPx": 44,
+    "hairlineWidth": "1px"
+  }
+}

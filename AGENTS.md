@@ -17,6 +17,8 @@
    - 定位：现代深度案例杂志版（Editorial Layout），精选 4 个核心项目深度长图文案例（POI 智能感知、Personal LifeOS、Hermes 云端智能体矩阵、Linux 开发工作站与 VPS 基建）+ 可筛选的完整历史项目档案抽屉。
    - 数据基座：`neo/projects.json`（结构化项目数据库）与 `neo/build.py`（自动化构建与模板注入脚本）。
 3. **独立 PDF 向量简历**：`portfolio.pdf`（中文 A4 简版）、`portfolio_en.pdf`（英文 A4 简版），可直接打印或下载。
+4. **Neo v2 系统图谱预览轨（React + Vite Preview Track）**：`neo-v2/index.html`（源码位于 `neo-v2-src/`）
+   - 定位：基于 React 18 + TypeScript + Vite + Tailwind CSS v4 的交互式系统架构图谱预览轨，构建静态产物输出至 `neo-v2/`（`base: '/neo-v2/'`），与主站 `index.html` 及既有 `neo/index.html` 平行共存、互不覆盖。
 
 ---
 
@@ -76,10 +78,14 @@ python3 -m http.server 8000
 # 2. 访问主站与 neo 子站
 # 主站极简目录：http://localhost:8000/
 # Neo 编辑部版：http://localhost:8000/neo/
+# Neo v2 系统图谱预览版：http://localhost:8000/neo-v2/
 
 # 3. 注意：neo/index.html 是当前线上经过完整编辑与调试的正式版本（~2900行），
 # 包含丰富的深度案例卡片与双语模态框。若执行 neo/build.py，请先做好 git 备份，避免覆盖已精修的内容。
 # python3 neo/build.py
+
+# 4. 构建 Neo v2 静态产物（输出至 ../neo-v2/）
+# cd neo-v2-src && npm install && npx tsc --noEmit && npm run build
 ```
 
 ### 交付前六重门禁自检 (Quality Gate Checklist)

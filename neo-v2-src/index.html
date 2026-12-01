@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李耀飞 F1are · Warm Editorial System Atlas</title>
+    <meta
+      name="description"
+      content="李耀飞 (F1are) 工程作品集与系统架构图谱 — Problem Framing, Constraint Design & AI Engineering."
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('f1are-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : prefersDark
+              ? 'dark'
+              : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var savedLang = localStorage.getItem('f1are-lang');
+          if (savedLang === 'en' || savedLang === 'zh') {
+            document.documentElement.lang = savedLang === 'zh' ? 'zh-CN' : 'en';
+          }
+        } catch (e) {
+          /* ignore storage access errors */
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-bg text-ink antialiased selection:bg-accent-soft selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
