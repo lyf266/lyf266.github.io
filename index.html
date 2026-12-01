@@ -1004,6 +1004,80 @@
             </div>
           </li>
 
+          <li class="project-item tool-item" data-tags="linux,ai,tool">
+            <div class="item-header">
+              <span class="project-name">
+                <button type="button" class="project-title-btn" onclick="toggleProjectDetail('detail-afterimage')" aria-expanded="false" aria-controls="detail-afterimage">
+                  <span class="project-title-text"
+                        data-zh="Afterimage (残影)"
+                        data-en="Afterimage">Afterimage (残影)</span>
+                  <span class="tool-badge" data-zh="[小工具]" data-en="[Tool]">[小工具]</span>
+                  <span class="expand-btn" id="btn-detail-afterimage">[详情 +]</span>
+                </button>
+              </span>
+              <div class="header-links">
+                <a href="https://dev.to/f1are/afterimage-turning-your-digital-footprints-into-ai-powered-daily-reflections-ai-gen-4l0" target="_blank" rel="noopener noreferrer" class="demo-badge-link" data-zh="[文章 ↗]" data-en="[DEV.to ↗]">[文章 ↗]</a>
+                <a href="https://github.com/lyf266/Afterimage" target="_blank" rel="noopener noreferrer" class="repo-badge-link" title="View Source on GitHub"><svg class="octicon" height="13" viewBox="0 0 16 16" width="13" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg><span>GitHub ↗</span></a>
+              </div>
+            </div>
+            <div class="item-desc"
+                 data-zh="不截图、不上云，在 Linux 下记录窗口切换与键鼠活动，每天自动用大模型整理出一份深度工作与精力复盘。"
+                 data-en="Captures window switches and hardware input locally on Linux (no screenshots), using local or cloud LLMs to generate daily deep-work reviews and attention audits.">不截图、不上云，在 Linux 下记录窗口切换与键鼠活动，每天自动用大模型整理出一份深度工作与精力复盘。</div>
+            <div class="item-tags">
+              <span class="tag" data-tag="tool" data-zh="小工具" data-en="Tool">小工具</span>
+              <span class="tag" data-tag="Python">Python</span>
+              <span class="tag" data-tag="KWin">KWin</span>
+              <span class="tag" data-tag="D-Bus">D-Bus</span>
+              <span class="tag" data-tag="Ollama">Ollama / LLM</span>
+              <span class="tag" data-tag="SQLite">SQLite</span>
+              <span class="tag" data-tag="Wayland">Wayland</span>
+              <span class="tag" data-tag="linux">linux</span>
+            </div>
+            <div class="project-detail-box" id="detail-afterimage" style="display: none;">
+              <div class="architecture-diagram" aria-label="Afterimage Cognitive Pipeline Architecture Flow">
+                <div class="flow-step">
+                  <span class="step-num">01 / CAPTURE</span>
+                  <span class="step-name" data-zh="窗口与硬件活动捕获" data-en="Window &amp; Input Capture">窗口与硬件活动捕获</span>
+                  <span class="step-desc" data-zh="KWin 5s 心跳 · evdev 盲键频与鼠标位移" data-en="KWin 5s heartbeat · evdev KPM &amp; mouse">KWin 5s 心跳 · evdev 盲键频与鼠标位移</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                  <span class="step-num">02 / SANITIZE</span>
+                  <span class="step-name" data-zh="本地脱敏与会话聚类" data-en="Local Redaction &amp; Clustering">本地脱敏与会话聚类</span>
+                  <span class="step-desc" data-zh="剥离密钥与私有路径 · 聚类工作流" data-en="Strip tokens/paths · Session clustering">剥离密钥与私有路径 · 聚类工作流</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                  <span class="step-num">03 / ANALYSIS</span>
+                  <span class="step-name" data-zh="本地/云端模型分析" data-en="Local / Cloud Model Analysis">本地/云端模型分析</span>
+                  <span class="step-desc" data-zh="Ollama / Gemini · 深度工作与精力审计" data-en="Ollama / Gemini · Focus streak analysis">Ollama / Gemini · 深度工作与精力审计</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                  <span class="step-num">04 / OUTPUT</span>
+                  <span class="step-name" data-zh="多端复盘导出" data-en="Multi-Channel Output">多端复盘导出</span>
+                  <span class="step-desc" data-zh="Markdown 日报 · Obsidian 笔记 · CLI 问答" data-en="Markdown reports · Obsidian · CLI Q&amp;A">Markdown 日报 · Obsidian 笔记 · CLI 问答</span>
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label" data-zh="核心痛点与问题" data-en="Core Problem">核心痛点与问题</div>
+                <div class="detail-content" data-zh="每天在大量窗口间反复横跳，事后很难看清真实精力都耗在哪里。现有工具大多依赖臃肿的 Electron 并把隐私数据传到云端，而且只给枯燥的时长统计，看不出被打断的碎裂时段和连续心流区间。" data-en="Switching between dozens of windows makes it hard to see where attention actually goes. Most trackers rely on heavy Electron apps that sync private activity to the cloud, offering only raw duration tables without showing focus streaks or fragmentation.">每天在大量窗口间反复横跳，事后很难看清真实精力都耗在哪里。现有工具大多依赖臃肿的 Electron 并把隐私数据传到云端，而且只给枯燥的时长统计，看不出被打断的碎裂时段和连续心流区间。</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label" data-zh="方法策略与工程实现" data-en="Methodology &amp; Implementation">方法策略与工程实现</div>
+                <div class="detail-content" data-zh="基于 KWin 6 Wayland 原生脚本监听窗口焦点（5 秒心跳），搭配 Linux evdev 统计打字速度与鼠标位移（不记录具体按键与坐标）；数据交给模型前自动过滤密钥、Token 和私有路径；复盘支持本地 Ollama 离线运行，也可切换到 Gemini、DeepSeek 等云端接口。" data-en="Listens to window focus via native KWin 6 Wayland scripts (5-second heartbeat) and tracks typing speed and mouse movement via Linux evdev without logging keystrokes or coordinates. Redacts API keys, tokens, and file paths locally before LLM processing. Supports local Ollama models and cloud APIs (Gemini, DeepSeek, OpenRouter).">基于 KWin 6 Wayland 原生脚本监听窗口焦点（5 秒心跳），搭配 Linux evdev 统计打字速度与鼠标位移（不记录具体按键与坐标）；数据交给模型前自动过滤密钥、Token 和私有路径；复盘支持本地 Ollama 离线运行，也可切换到 Gemini、DeepSeek 等云端接口。</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label" data-zh="架构设计与关键约束" data-en="Architecture &amp; Key Constraints">架构设计与关键约束</div>
+                <div class="detail-content" data-zh="常驻内存 &lt; 20MB，后台 CPU 占用 &lt; 0.1%；所有原始数据保存在本地 SQLite；支持生成 Markdown 日报、写入 Obsidian 每日笔记，或通过 CLI 问答查询；精力与打断指标为基于打字和切窗频率的行为推断，非医学测量。" data-en="Runs under 20MB RAM and 0.1% idle CPU, saving all activity to a local SQLite database. Outputs Markdown reports, appends to Obsidian daily notes, and answers CLI queries. Attention and fatigue indicators are activity-based heuristics, not clinical measurements.">常驻内存 &lt; 20MB，后台 CPU 占用 &lt; 0.1%；所有原始数据保存在本地 SQLite；支持生成 Markdown 日报、写入 Obsidian 每日笔记，或通过 CLI 问答查询；精力与打断指标为基于打字和切窗频率的行为推断，非医学测量。</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label" data-zh="局限权衡与后续演进" data-en="Trade-offs &amp; Roadmap">局限权衡与后续演进</div>
+                <div class="detail-content" data-zh="深度绑定 KDE Plasma 6 Wayland 的 KWin 脚本接口，迁移到 GNOME 或 Sway 需重写窗口监听；复盘深度取决于所选模型，本地轻量模型在任务繁杂时归纳较粗略。" data-en="Tightly coupled to KDE Plasma 6 Wayland; running on GNOME or Sway requires custom compositor listeners. Summary depth depends on the model, and small local models can yield shallow recaps on busy days.">深度绑定 KDE Plasma 6 Wayland 的 KWin 脚本接口，迁移到 GNOME 或 Sway 需重写窗口监听；复盘深度取决于所选模型，本地轻量模型在任务繁杂时归纳较粗略。</div>
+              </div>
+            </div>
+          </li>
+
           <li class="project-item" data-tags="agent,featured">
             <div class="item-header">
               <span class="project-name">
@@ -1032,8 +1106,8 @@
             </div>
             <div class="project-detail-box" id="detail-project-pai" style="display: none;">
               <span class="ai-indicator has-ai"
-                    data-zh="自主 AI Agent：个人长期智能体与多维度动态生命建模系统"
-                    data-en="Autonomous AI Agent: Long-Term Personal Intelligence & Life Modeling">自主 AI Agent：个人长期智能体与多维度动态生命建模系统</span>
+                    data-zh="个人长期智能体：目标追踪、日常记录与定期复盘"
+                    data-en="Personal AI: Long-Term Goal Tracking, Journaling &amp; Periodic Reflection">个人长期智能体：目标追踪、日常记录与定期复盘</span>
               <div class="architecture-diagram" aria-label="Project PAI Architecture Flow">
                 <div class="flow-step">
                   <span class="step-num">01 / CAPTURE</span>
@@ -1113,7 +1187,7 @@
               </div>
               <div class="detail-row">
                 <div class="detail-label" data-zh="AI 目标、规划与提示词设定" data-en="AI Agent Goals & Prompting">AI 目标、规划与提示词设定</div>
-                <div class="detail-content" data-zh="专属机会挖掘与量化决策智能体，全天候并发抓取 9 大维度渠道的官方数据源，自动进行多维打分初筛与价值评估。" data-en="Autonomous opportunity radar scanning 9 dimensions, computing deterministic weighted scores to identify high-leverage opportunities.">专属机会挖掘与量化决策智能体，全天候并发抓取 9 大维度渠道的官方数据源，自动进行多维打分初筛与价值评估。</div>
+                <div class="detail-content" data-zh="专属机会挖掘与量化决策智能体，全天候并发抓取 9 大维度渠道的官方数据源，自动进行多维打分初筛与价值评估。" data-en="Autonomous opportunity radar scanning 9 dimensions, computing deterministic weighted scores to identify high-value opportunities.">专属机会挖掘与量化决策智能体，全天候并发抓取 9 大维度渠道的官方数据源，自动进行多维打分初筛与价值评估。</div>
               </div>
               <div class="detail-row">
                 <div class="detail-label" data-zh="架构设计与硬性约束" data-en="Architecture & Hard Constraints">架构设计与硬性约束</div>
@@ -1142,8 +1216,8 @@
               </div>
             </div>
             <div class="item-desc"
-                 data-zh="英语口语纠音工作台：基于 Praat 底层提取基频 F0 与共振峰 F1/F2，结合 TextGrid 音素对齐，在 Anki 卡片内快捷键一键唤出声学可视化对比。"
-                 data-en="Acoustic phonetics pronunciation workbench extracting F0 and formants via Praat/Parselmouth with TextGrid phoneme alignment, embedded into Anki cards via shortcut P.">英语口语纠音工作台：基于 Praat 底层提取基频 F0 与共振峰 F1/F2，结合 TextGrid 音素对齐，在 Anki 卡片内快捷键一键唤出声学可视化对比。</div>
+                 data-zh="在 Anki 里按 P 键唤出 Praat 声学图谱，对比自己和原声的基频与共振峰，直观纠正口语发音。"
+                 data-en="Press P inside Anki to inspect Praat acoustic plots, comparing pitch and formants against native audio to correct pronunciation.">在 Anki 里按 P 键唤出 Praat 声学图谱，对比自己和原声的基频与共振峰，直观纠正口语发音。</div>
             <div class="item-tags">
               <span class="tag" data-tag="featured" data-zh="★ 精选" data-en="★ Featured">★ 精选</span>
               <span class="tag" data-tag="Python">Python</span>
@@ -1542,8 +1616,8 @@
               </div>
             </div>
             <div class="item-desc"
-                 data-zh="专为通义千问音视频速读打造的油猴自动化脚本：彻底消除下载导致页面跳转中断，大音频自动以文档同名重命名，三文件全量落盘守卫。"
-                 data-en="Tampermonkey automation userscript for Tongyi Qianwen meeting recordings: eliminates download redirects, auto-renames audio to match document title, and guards 3-file download integrity.">专为通义千问音视频速读打造的油猴自动化脚本：彻底消除下载导致页面跳转中断，大音频自动以文档同名重命名，三文件全量落盘守卫。</div>
+                 data-zh="专为通义千问会议纪要写的油猴脚本：解决点下载跳空白页的问题，音频自动按文档名重命名，文本、纪要和音频三份文件下完才解除锁定。"
+                 data-en="Tampermonkey userscript for Tongyi Qianwen: prevents download redirects to blank tabs, renames audio files to match document titles, and checks that text, summary, and audio all finish downloading.">专为通义千问会议纪要写的油猴脚本：解决点下载跳空白页的问题，音频自动按文档名重命名，文本、纪要和音频三份文件下完才解除锁定。</div>
             <div class="item-tags">
               <span class="tag" data-tag="tool" data-zh="小工具" data-en="Tool">小工具</span>
               <span class="tag" data-tag="JavaScript">JavaScript</span>
@@ -1699,7 +1773,7 @@
               </div>
               <div class="detail-row">
                 <div class="detail-label" data-zh="局限权衡与后续演进" data-en="Trade-offs &amp; Roadmap">局限权衡与后续演进</div>
-                <div class="detail-content" data-zh="早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，驱动 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的系统底层工程转化为高杠杆的人机协同自动化流程。" data-en="Originally heavily reliant on manual CLI tuning and troubleshooting; now deeply automated via AI Agents for config generation, dependency resolution, validation scripting, and routine health checks, transforming low-level maintenance into high-leverage human-agent workflows.">早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，驱动 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的系统底层工程转化为高杠杆的人机协同自动化流程。</div>
+                <div class="detail-content" data-zh="早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，由 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的底层维护转为自动化流程。" data-en="Originally heavily reliant on manual CLI tuning and troubleshooting; now deeply automated via AI Agents for config generation, dependency resolution, validation scripting, and routine health checks, transforming low-level maintenance into reliable automated workflows.">早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，由 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的底层维护转为自动化流程。</div>
               </div>
             </div>
           </li>
@@ -1740,7 +1814,7 @@
               </div>
               <div class="detail-row">
                 <div class="detail-label" data-zh="架构设计与关键约束" data-en="Architecture & Key Constraints">架构设计与关键约束</div>
-                <div class="detail-content" data-zh="与系统网络环境协同；严格确保在阻断指纹侦测的同时不破坏现代复杂 Web 应用的正常渲染、数学计算与日常使用心流。" data-en="Works alongside the system network setup; ensures robust anti-tracking defense without breaking complex web apps, math operations, or browsing UX.">与系统网络环境协同；严格确保在阻断指纹侦测的同时不破坏现代复杂 Web 应用的正常渲染、数学计算与日常使用心流。</div>
+                <div class="detail-content" data-zh="与系统网络环境协同；严格确保在阻断指纹侦测的同时不破坏现代复杂 Web 应用的正常渲染、数学计算与日常使用心流。" data-en="Works alongside the system network setup; blocks browser fingerprinting without breaking complex web apps, math operations, or browsing UX.">与系统网络环境协同；严格确保在阻断指纹侦测的同时不破坏现代复杂 Web 应用的正常渲染、数学计算与日常使用心流。</div>
               </div>
               <div class="detail-row">
                 <div class="detail-label" data-zh="局限权衡与后续演进" data-en="Trade-offs &amp; Roadmap">局限权衡与后续演进</div>

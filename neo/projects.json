@@ -133,6 +133,53 @@
   ]
  },
  {
+  "title_zh": "Afterimage (残影)",
+  "title_en": "Afterimage",
+  "desc_zh": "不截图、不上云，在 Linux 下记录窗口切换与键鼠活动，每天自动用大模型整理出一份深度工作与精力复盘。",
+  "desc_en": "Captures window switches and hardware input locally on Linux (no screenshots), using local or cloud LLMs to generate daily deep-work reviews and attention audits.",
+  "data_tags": [
+   "linux",
+   "ai",
+   "tool"
+  ],
+  "tag_labels": [
+   "小工具",
+   "Python",
+   "KWin",
+   "D-Bus",
+   "Ollama / LLM",
+   "SQLite",
+   "Wayland",
+   "linux"
+  ],
+  "links": [
+   "https://github.com/lyf266/Afterimage",
+   "https://dev.to/f1are/afterimage-turning-your-digital-footprints-into-ai-powered-daily-reflections-ai-gen-4l0"
+  ],
+  "detail_rows": [
+   {
+    "label": "核心痛点与问题",
+    "zh": "每天在大量窗口间反复横跳，事后很难看清真实精力都耗在哪里。现有工具大多依赖臃肿的 Electron 并把隐私数据传到云端，而且只给枯燥的时长统计，看不出被打断的碎裂时段和连续心流区间。",
+    "en": "Switching between dozens of windows makes it hard to see where attention actually goes. Most trackers rely on heavy Electron apps that sync private activity to the cloud, offering only raw duration tables without showing focus streaks or fragmentation."
+   },
+   {
+    "label": "方法策略与工程实现",
+    "zh": "基于 KWin 6 Wayland 原生脚本监听窗口焦点（5 秒心跳），搭配 Linux evdev 统计打字速度与鼠标位移（不记录具体按键与坐标）；数据交给模型前自动过滤密钥、Token 和私有路径；复盘支持本地 Ollama 离线运行，也可切换到 Gemini、DeepSeek 等云端接口。",
+    "en": "Listens to window focus via native KWin 6 Wayland scripts (5-second heartbeat) and tracks typing speed and mouse movement via Linux evdev without logging keystrokes or coordinates. Redacts API keys, tokens, and file paths locally before LLM processing. Supports local Ollama models and cloud APIs (Gemini, DeepSeek, OpenRouter)."
+   },
+   {
+    "label": "架构设计与关键约束",
+    "zh": "常驻内存 < 20MB，后台 CPU 占用 < 0.1%；所有原始数据保存在本地 SQLite；支持生成 Markdown 日报、写入 Obsidian 每日笔记，或通过 CLI 问答查询；精力与打断指标为基于打字和切窗频率的行为推断，非医学测量。",
+    "en": "< 20MB resident memory, < 0.1% CPU. All telemetry stored in local SQLite. Multi-sink output (Markdown reports, Obsidian daily note injection, `afterimage ask` natural language CLI). Attention and fatigue indicators are behavioral heuristics, not clinical measurements."
+   },
+   {
+    "label": "局限权衡与后续演进",
+    "zh": "深度绑定 KDE Plasma 6 Wayland 的 KWin 脚本接口，迁移到 GNOME 或 Sway 需重写窗口监听；复盘深度取决于所选模型，本地轻量模型在任务繁杂时归纳较粗略。",
+    "en": "Tightly coupled to KDE Plasma 6 Wayland; running on GNOME or Sway requires custom compositor listeners. Summary depth depends on the model, and small local models can yield shallow recaps on busy days."
+   }
+  ]
+ },
+ {
   "title_zh": "Personal LifeOS (Project PAI)",
   "title_en": "Personal LifeOS (Project PAI)",
   "desc_zh": "帮你管目标、记日志的个人系统，还能定时自动生成复盘报告。",
@@ -204,7 +251,7 @@
    {
     "label": "AI 目标、规划与提示词设定",
     "zh": "专属机会挖掘与量化决策智能体，全天候并发抓取 9 大维度渠道的官方数据源，自动进行多维打分初筛与价值评估。",
-    "en": "Autonomous opportunity radar scanning 9 dimensions, computing deterministic weighted scores to identify high-leverage opportunities."
+    "en": "Autonomous opportunity radar scanning 9 dimensions, computing deterministic weighted scores to identify high-value opportunities."
    },
    {
     "label": "架构设计与硬性约束",
@@ -623,8 +670,8 @@
    },
    {
     "label": "局限权衡与后续演进",
-    "zh": "早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，驱动 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的系统底层工程转化为高杠杆的人机协同自动化流程。",
-    "en": "Originally heavily reliant on manual CLI tuning and troubleshooting; now deeply automated via AI Agents for config generation, dependency resolution, validation scripting, and routine health checks, transforming low-level maintenance into high-leverage human-agent workflows."
+    "zh": "早期高度依赖人工逐行配置与手工运维排错；现已全面引入 AI Agent 深度协助，驱动 Agent 自动生成复杂配置、排查环境依赖、编写真实验证脚本与日常巡检，将繁琐的底层维护转为由 Agent 自动执行的巡检与排错流程。",
+    "en": "Originally heavily reliant on manual CLI tuning and troubleshooting; now deeply automated via AI Agents for config generation, dependency resolution, validation scripting, and routine health checks, transforming low-level maintenance into reliable automated workflows."
    }
   ]
  },
@@ -659,7 +706,7 @@
    {
     "label": "架构设计与关键约束",
     "zh": "与系统网络环境协同；严格确保在阻断指纹侦测的同时不破坏现代复杂 Web 应用的正常渲染、数学计算与日常使用心流。",
-    "en": "Works alongside the system network setup; ensures robust anti-tracking defense without breaking complex web apps, math operations, or browsing UX."
+    "en": "Works alongside the system network setup; blocks browser fingerprinting without breaking complex web apps, math operations, or browsing UX."
    },
    {
     "label": "局限权衡与后续演进",
@@ -824,8 +871,8 @@
  {
   "title_zh": "Smart-Language-Learning (Praat 声学纠音)",
   "title_en": "Smart-Language-Learning (Praat Acoustic Shadowing)",
-  "desc_zh": "英语口语纠音工作台：基于 Praat 底层提取基频 F0 与共振峰 F1/F2，结合 TextGrid 音素对齐，在 Anki 卡片内快捷键一键唤出声学可视化对比。",
-  "desc_en": "Acoustic phonetics pronunciation workbench extracting F0 and formants via Praat/Parselmouth with TextGrid phoneme alignment, embedded into Anki cards via shortcut P.",
+  "desc_zh": "在 Anki 里按 P 键唤出 Praat 声学图谱，对比自己和原声的基频与共振峰，直观纠正口语发音。",
+  "desc_en": "Press P inside Anki to inspect Praat acoustic plots, comparing pitch and formants against native audio to correct pronunciation.",
   "data_tags": [
    "ai",
    "featured"
@@ -868,8 +915,8 @@
  {
   "title_zh": "通义千问导出助手 (qianwen-export-helper)",
   "title_en": "Qianwen Export Helper",
-  "desc_zh": "专为通义千问音视频速读打造的油猴自动化脚本：彻底消除下载导致页面跳转中断，大音频自动以文档同名重命名，三文件全量落盘守卫。",
-  "desc_en": "Tampermonkey automation userscript for Tongyi Qianwen meeting recordings: eliminates download redirects, auto-renames audio to match document title, and guards 3-file download integrity.",
+  "desc_zh": "专为通义千问会议纪要写的油猴脚本：解决点下载跳空白页的问题，音频自动按文档名重命名，文本、纪要和音频三份文件下完才解除锁定。",
+  "desc_en": "Tampermonkey userscript for Tongyi Qianwen: prevents download redirects to blank tabs, renames audio files to match document titles, and checks that text, summary, and audio all finish downloading.",
   "data_tags": [
    "web",
    "tool"
