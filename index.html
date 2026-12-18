@@ -650,6 +650,54 @@
       color: #FFFFFF;
     }
 
+    .cred-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 11.5px;
+      font-family: var(--mono);
+      padding: 1px 6px;
+      border-radius: 2px;
+      user-select: none;
+    }
+
+    /* 资质与认证 */
+    .credentials-section {
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+
+    .credential-item {
+      padding: 12px 0;
+      border-bottom: 1px dotted var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .credential-item:last-child {
+      border-bottom: none;
+    }
+
+    .credential-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.1px;
+    }
+
+    .credential-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .credential-verify-link {
+        min-height: 44px;
+        padding: 6px 10px;
+      }
+    }
+
     /* 底部信息 */
     footer {
       margin-top: 48px;
@@ -738,7 +786,7 @@
         margin-top: 2px;
         gap: 4px;
       }
-      .tag {
+      .tag, .cred-tag {
         border: 1px solid #E0E0E0;
         background: #F8F8F8 !important;
         color: #444444 !important;
@@ -746,6 +794,22 @@
         padding: 0 4px;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .credentials-section {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .credential-item {
+        padding: 4px 0;
+      }
+      .credential-title-text {
+        font-size: 12.5px;
+      }
+      .credential-meta {
+        font-size: 9.5px;
+        color: #555555 !important;
       }
       .project-item.tool-item {
         padding: 2px 0 !important;
@@ -2017,9 +2081,42 @@
 
     </div>
 
+    <!-- 资质与认证 -->
+    <section class="credentials-section" id="credentials">
+      <div class="year-title" data-zh="资质与认证 / Credentials" data-en="Credentials &amp; Certifications">资质与认证 / Credentials</div>
+      <ul class="project-list">
+        <li class="credential-item">
+          <div class="item-header">
+            <span class="project-name">
+              <span class="credential-title-text"
+                    data-zh="Google AI 专业认证 (Google AI Professional Certificate)"
+                    data-en="Google AI Professional Certificate">Google AI 专业认证 (Google AI Professional Certificate)</span>
+            </span>
+            <div class="header-links">
+              <span class="local-badge" data-zh="2026-12-16" data-en="Dec 16, 2026">2026-12-16</span>
+              <a href="https://coursera.org/verify/professional-cert/JXMIRE6NW726" target="_blank" rel="noopener noreferrer" class="demo-badge-link credential-verify-link" data-zh="[在线核验 ↗]" data-en="[Verify ↗]">[在线核验 ↗]</a>
+            </div>
+          </div>
+          <div class="credential-meta"
+               data-zh="颁发机构: Google (via Coursera) · 8 门课程专项认证 · 持证人: Yaofei Li · 编号: JXMIRE6NW726"
+               data-en="Issuer: Google (via Coursera) · 8-Course Specialization · Recipient: Yaofei Li · ID: JXMIRE6NW726">颁发机构: Google (via Coursera) · 8 门课程专项认证 · 持证人: Yaofei Li · 编号: JXMIRE6NW726</div>
+          <div class="item-desc"
+               data-zh="系统性完成面向数据分析、研究洞察、专业写作沟通与 AI 应用构建部署的 8 门应用课程，聚焦将大模型工作流、结构化提示词约束与自动化工具落地于工程开发与量化研究场景。"
+               data-en="8-course applied AI specialization covering Data Analysis, Research &amp; Insights, Writing &amp; Communication, and App Building &amp; Deployment—focused on structured LLM workflows, prompt constraints, and production tooling for engineering and quantitative work.">系统性完成面向数据分析、研究洞察、专业写作沟通与 AI 应用构建部署的 8 门应用课程，聚焦将大模型工作流、结构化提示词约束与自动化工具落地于工程开发与量化研究场景。</div>
+          <div class="item-tags">
+            <span class="cred-tag" data-zh="数据分析" data-en="Data Analysis">数据分析</span>
+            <span class="cred-tag" data-zh="研究洞察" data-en="Research &amp; Insights">研究洞察</span>
+            <span class="cred-tag" data-zh="写作与沟通" data-en="Writing &amp; Communication">写作与沟通</span>
+            <span class="cred-tag" data-zh="应用构建与部署" data-en="App Building &amp; Deployment">应用构建与部署</span>
+            <span class="cred-tag">Coursera · Google</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <footer>
       <span id="footerAuthor" data-zh="李耀飞 (Yaofei Li) · 个人开发项目清单" data-en="Yaofei Li (F1are) · Project Directory">李耀飞 (Yaofei Li) · 个人开发项目清单</span>
-      <span id="footerDate" data-zh="更新时间: 2026 年 10 月" data-en="Updated: October 2026">更新时间: 2026 年 10 月</span>
+      <span id="footerDate" data-zh="更新时间: 2026 年 12 月" data-en="Updated: December 2026">更新时间: 2026 年 12 月</span>
     </footer>
 
   </div>
@@ -2053,7 +2150,7 @@
         btnExpand: "[详情 +]",
         btnCollapse: "[收起 −]",
         footerAuthor: "李耀飞 (Yaofei Li) · 个人开发项目清单",
-        footerDate: "更新时间: 2026 年 10 月",
+        footerDate: "更新时间: 2026 年 12 月",
         year2025: "2025 (Gap Year)",
         year2015: "2014 ~ 2015 (童年启蒙)"
       },
@@ -2076,7 +2173,7 @@
         btnExpand: "[Details +]",
         btnCollapse: "[Collapse −]",
         footerAuthor: "Yaofei Li (F1are) · Project Directory",
-        footerDate: "Updated: October 2026",
+        footerDate: "Updated: December 2026",
         year2025: "2025 (Gap Year)",
         year2015: "2014 ~ 2015 (Childhood)"
       }
