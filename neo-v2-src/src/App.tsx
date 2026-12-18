@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArchitectureDrawer } from './components/ArchitectureDrawer';
 import { CompactArchiveTable } from './components/CompactArchiveTable';
 import { ContributionHeatmap } from './components/ContributionHeatmap';
+import { CredentialsSection } from './components/CredentialsSection';
 import { FlagshipSystemsList } from './components/FlagshipSystemsList';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { TopNavBar } from './components/TopNavBar';
 import { ARCHITECTURE_DIAGRAMS } from './data/architectureDiagrams';
+import { CREDENTIALS_DATA } from './data/credentialsData';
 import { PROJECTS_DATA } from './data/projectsData';
 import { useContributions } from './hooks/useContributions';
 import { useLanguage } from './hooks/useLanguage';
@@ -119,6 +121,11 @@ export function App({
           loading={contributionsLoading}
           isFallback={contributionsFallback}
           error={contributionsError}
+        />
+
+        <CredentialsSection
+          credentials={CREDENTIALS_DATA}
+          language={language}
         />
       </main>
 

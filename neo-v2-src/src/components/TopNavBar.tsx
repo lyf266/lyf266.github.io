@@ -25,6 +25,10 @@ const NAV_COPY = {
     zh: '开发轨迹',
     en: 'Activity',
   },
+  navCredentials: {
+    zh: '资质认证',
+    en: 'Credentials',
+  },
   navClassic: {
     zh: '极简目录',
     en: 'Directory',
@@ -95,6 +99,12 @@ export function TopNavBar({
             className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm text-muted no-underline transition-colors hover:bg-surface-muted hover:text-ink"
           >
             {isZh ? NAV_COPY.navActivity.zh : NAV_COPY.navActivity.en}
+          </a>
+          <a
+            href="#credentials"
+            className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm text-muted no-underline transition-colors hover:bg-surface-muted hover:text-ink"
+          >
+            {isZh ? NAV_COPY.navCredentials.zh : NAV_COPY.navCredentials.en}
           </a>
           <a
             href="../"

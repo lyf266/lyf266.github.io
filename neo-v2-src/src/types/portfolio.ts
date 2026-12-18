@@ -137,3 +137,16 @@ export interface ContributionData {
   readonly totalContributions: number;
   readonly weeks: readonly ContributionWeek[];
 }
+
+export interface CredentialItem {
+  readonly id: string;
+  readonly title: BilingualText;
+  readonly issuer: BilingualText;
+  readonly specialization: BilingualText;
+  readonly recipient: BilingualText;
+  readonly date: BilingualText;
+  readonly credentialId: string;
+  readonly verifyUrl: string;
+  readonly summary: BilingualText;
+  readonly scopeAreas: readonly BilingualText[];
+}
