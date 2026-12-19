@@ -145,7 +145,9 @@ export interface CredentialItem {
   readonly specialization: BilingualText;
   readonly recipient: BilingualText;
   readonly date: BilingualText;
-  readonly credentialId: string;
+  readonly validUntil?: BilingualText;
+  readonly credentialId?: string;
+  readonly verificationLabel?: BilingualText;
   readonly verifyUrl: string;
   readonly summary: BilingualText;
   readonly scopeAreas: readonly BilingualText[];

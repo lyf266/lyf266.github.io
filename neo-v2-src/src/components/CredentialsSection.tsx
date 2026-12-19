@@ -76,18 +76,31 @@ export function CredentialsSection({
                   </span>
                   <span className="text-muted">
                     {isZh ? item.date.zh : item.date.en}
+                    {item.validUntil
+                      ? isZh
+                        ? ` 至 ${item.validUntil.zh}`
+                        : ` – ${item.validUntil.en}`
+                      : ''}
                   </span>
                   <span className="rounded border border-line bg-accent-soft/65 px-2 py-0.5 text-[11px] font-medium text-accent">
                     {isZh ? item.specialization.zh : item.specialization.en}
                   </span>
                 </div>
 
-                <span className="font-mono text-xs text-muted">
-                  {isZh
-                    ? SECTION_COPY.credentialIdLabel.zh
-                    : SECTION_COPY.credentialIdLabel.en}
-                  : <span className="text-ink">{item.credentialId}</span>
-                </span>
+                {item.credentialId ? (
+                  <span className="font-mono text-xs text-muted">
+                    {isZh
+                      ? SECTION_COPY.credentialIdLabel.zh
+                      : SECTION_COPY.credentialIdLabel.en}
+                    : <span className="text-ink">{item.credentialId}</span>
+                  </span>
+                ) : item.verificationLabel ? (
+                  <span className="font-mono text-xs text-muted">
+                    {isZh
+                      ? item.verificationLabel.zh
+                      : item.verificationLabel.en}
+                  </span>
+                ) : null}
               </div>
 
               <div className="mt-4 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">

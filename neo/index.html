@@ -1132,6 +1132,12 @@
       box-shadow: var(--shadow);
     }
 
+    .credential-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .credential-card {
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -2900,34 +2906,55 @@
           <div class="activity-kicker" data-zh="04.2 / 资质与持续学习" data-en="04.2 / Credentials &amp; Continuous Learning">04.2 / 资质与持续学习</div>
           <div class="activity-title">
             <span data-zh="专业认证" data-en="Certifications">专业认证</span>
-            <span class="activity-badge" data-zh="8 门课程专项认证" data-en="8-Course Specialization">8 门课程专项认证</span>
+            <span class="activity-badge" data-zh="2 项可核验认证" data-en="2 Verified Credentials">2 项可核验认证</span>
           </div>
         </div>
-        <a class="activity-meta-link" href="https://coursera.org/verify/professional-cert/JXMIRE6NW726" target="_blank" rel="noopener noreferrer">
-          <span>coursera.org/verify/.../JXMIRE6NW726</span>
-          <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-up-right"/></svg>
-        </a>
+        <span class="activity-meta-link" style="pointer-events:none;color:var(--muted)" data-zh="Credly · Coursera" data-en="Credly · Coursera">Credly · Coursera</span>
       </div>
 
-      <div class="credential-card">
-        <div class="credential-main">
-          <div class="credential-issuer" data-zh="Google (via Coursera) · 2026-12-16" data-en="Google (via Coursera) · Dec 16, 2026">Google (via Coursera) · 2026-12-16</div>
-          <h3 class="credential-name" data-zh="Google AI 专业认证 (Google AI Professional Certificate)" data-en="Google AI Professional Certificate">Google AI 专业认证 (Google AI Professional Certificate)</h3>
-          <div class="credential-meta" data-zh="持证人: Yaofei Li (李耀飞) · 核验编号: JXMIRE6NW726" data-en="Recipient: Yaofei Li · Credential ID: JXMIRE6NW726">持证人: Yaofei Li (李耀飞) · 核验编号: JXMIRE6NW726</div>
-          <p class="credential-desc" data-zh="完成 Google 8 门应用型 AI 专项课程，系统覆盖数据分析、研究洞察、专业写作与沟通，以及 AI 应用构建与部署，侧重将大模型工作流、结构化提示词约束与自动化工具落地至工程开发与量化研究场景。" data-en="Completed the 8-course applied AI specialization covering Data Analysis, Research &amp; Insights, Writing &amp; Communication, and App Building &amp; Deployment—focused on structured LLM workflows, prompt constraints, and production tooling for engineering and quantitative work.">完成 Google 8 门应用型 AI 专项课程，系统覆盖数据分析、研究洞察、专业写作与沟通，以及 AI 应用构建与部署，侧重将大模型工作流、结构化提示词约束与自动化工具落地至工程开发与量化研究场景。</p>
-          <div class="credential-tags">
-            <span class="cred-pill" data-zh="数据分析" data-en="Data Analysis">数据分析</span>
-            <span class="cred-pill" data-zh="研究洞察" data-en="Research &amp; Insights">研究洞察</span>
-            <span class="cred-pill" data-zh="写作与沟通" data-en="Writing &amp; Communication">写作与沟通</span>
-            <span class="cred-pill" data-zh="应用构建与部署" data-en="App Building &amp; Deployment">应用构建与部署</span>
+      <div class="credential-list">
+        <div class="credential-card">
+          <div class="credential-main">
+            <div class="credential-issuer" data-zh="SAP (via Credly) · 2026-12-19 至 2027-12-20" data-en="SAP (via Credly) · Dec 19, 2026 – Dec 20, 2027">SAP (via Credly) · 2026-12-19 至 2027-12-20</div>
+            <h3 class="credential-name" data-zh="SAP 认证 Joule Studio 开发者 (SAP Certified - Joule Studio Developer)" data-en="SAP Certified - Joule Studio Developer">SAP 认证 Joule Studio 开发者 (SAP Certified - Joule Studio Developer)</h3>
+            <div class="credential-meta" data-zh="持证人: Yaofei Li (李耀飞) · 有效期: 2026-12-19 至 2027-12-20" data-en="Recipient: Yaofei Li · Valid: Dec 19, 2026 – Dec 20, 2027">持证人: Yaofei Li (李耀飞) · 有效期: 2026-12-19 至 2027-12-20</div>
+            <p class="credential-desc" data-zh="验证 SAP Joule Studio 开发者角色所需的核心技术能力与原理理解，聚焦企业级 AI 智能体与技能（Agent / Skill）开发。" data-en="Validates core technical skills and understanding required of the SAP Joule Studio Developer profile, focused on enterprise AI agent and skill development.">验证 SAP Joule Studio 开发者角色所需的核心技术能力与原理理解，聚焦企业级 AI 智能体与技能（Agent / Skill）开发。</p>
+            <div class="credential-tags">
+              <span class="cred-pill" data-zh="SAP Joule Studio" data-en="SAP Joule Studio">SAP Joule Studio</span>
+              <span class="cred-pill" data-zh="企业级 AI Agent" data-en="Enterprise AI Agents">企业级 AI Agent</span>
+              <span class="cred-pill" data-zh="技能开发" data-en="Skill Development">技能开发</span>
+              <span class="cred-pill">Credly · SAP</span>
+            </div>
+          </div>
+          <div class="credential-actions">
+            <a class="credential-verify-btn" href="https://www.credly.com/badges/b532c8b2-f927-4272-b879-9223d7886890" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>
+              <span data-zh="在线核验凭证" data-en="Verify Credential">在线核验凭证</span>
+              <svg class="icon" style="width:13px;height:13px"><use href="#i-arrow-up-right"/></svg>
+            </a>
           </div>
         </div>
-        <div class="credential-actions">
-          <a class="credential-verify-btn" href="https://coursera.org/verify/professional-cert/JXMIRE6NW726" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>
-            <span data-zh="在线核验凭证" data-en="Verify Credential">在线核验凭证</span>
-            <svg class="icon" style="width:13px;height:13px"><use href="#i-arrow-up-right"/></svg>
-          </a>
+
+        <div class="credential-card">
+          <div class="credential-main">
+            <div class="credential-issuer" data-zh="Google (via Coursera) · 2026-12-16" data-en="Google (via Coursera) · Dec 16, 2026">Google (via Coursera) · 2026-12-16</div>
+            <h3 class="credential-name" data-zh="Google AI 专业认证 (Google AI Professional Certificate)" data-en="Google AI Professional Certificate">Google AI 专业认证 (Google AI Professional Certificate)</h3>
+            <div class="credential-meta" data-zh="持证人: Yaofei Li (李耀飞) · 核验编号: JXMIRE6NW726" data-en="Recipient: Yaofei Li · Credential ID: JXMIRE6NW726">持证人: Yaofei Li (李耀飞) · 核验编号: JXMIRE6NW726</div>
+            <p class="credential-desc" data-zh="完成 Google 8 门应用型 AI 专项课程，系统覆盖数据分析、研究洞察、专业写作与沟通，以及 AI 应用构建与部署，侧重将大模型工作流、结构化提示词约束与自动化工具落地至工程开发与量化研究场景。" data-en="Completed the 8-course applied AI specialization covering Data Analysis, Research &amp; Insights, Writing &amp; Communication, and App Building &amp; Deployment—focused on structured LLM workflows, prompt constraints, and production tooling for engineering and quantitative work.">完成 Google 8 门应用型 AI 专项课程，系统覆盖数据分析、研究洞察、专业写作与沟通，以及 AI 应用构建与部署，侧重将大模型工作流、结构化提示词约束与自动化工具落地至工程开发与量化研究场景。</p>
+            <div class="credential-tags">
+              <span class="cred-pill" data-zh="数据分析" data-en="Data Analysis">数据分析</span>
+              <span class="cred-pill" data-zh="研究洞察" data-en="Research &amp; Insights">研究洞察</span>
+              <span class="cred-pill" data-zh="写作与沟通" data-en="Writing &amp; Communication">写作与沟通</span>
+              <span class="cred-pill" data-zh="应用构建与部署" data-en="App Building &amp; Deployment">应用构建与部署</span>
+            </div>
+          </div>
+          <div class="credential-actions">
+            <a class="credential-verify-btn" href="https://coursera.org/verify/professional-cert/JXMIRE6NW726" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>
+              <span data-zh="在线核验凭证" data-en="Verify Credential">在线核验凭证</span>
+              <svg class="icon" style="width:13px;height:13px"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </div>
