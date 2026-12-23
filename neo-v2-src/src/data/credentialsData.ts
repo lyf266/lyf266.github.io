@@ -2,6 +2,51 @@ import type { CredentialItem } from '../types/portfolio';
 
 export const CREDENTIALS_DATA: readonly CredentialItem[] = [
   {
+    id: 'oracle-agentic-ai-foundations-associate',
+    title: {
+      zh: 'Oracle Agentic AI 基础认证 (Agentic AI Certified Foundations Associate)',
+      en: 'Agentic AI Certified Foundations Associate',
+    },
+    issuer: {
+      zh: 'Oracle (Oracle University)',
+      en: 'Oracle (Oracle University)',
+    },
+    specialization: {
+      zh: '基础认证',
+      en: 'Foundations Certification',
+    },
+    recipient: {
+      zh: 'Yaofei Li (李耀飞)',
+      en: 'Yaofei Li',
+    },
+    date: {
+      zh: '2026-12-23',
+      en: 'Dec 23, 2026',
+    },
+    validUntil: {
+      zh: '2028-12-23',
+      en: 'Dec 23, 2028',
+    },
+    verificationLabel: {
+      zh: 'Oracle 在线核验',
+      en: 'Verified on Oracle',
+    },
+    verifyUrl:
+      'https://catalog-education.oracle.com/ords/certview/sharebadge?id=89C9BA457DCFE9AB5FA0183D37490CF8C72B0DDD6ACAC49B354B4111B3BCBC6A',
+    summary: {
+      zh: '覆盖 AI 智能体核心原理与实战构建，包括从零搭建 Agent、LangChain、OpenAI Agents SDK、真实 MCP 服务器集成，以及 OCI Enterprise AI Agents 与 Oracle AI Database 智能体能力。',
+      en: 'Covers core AI agent principles and hands-on implementation—building agents from scratch, LangChain, OpenAI Agents SDK, real MCP server integration, OCI Enterprise AI Agents, and agentic AI features in Oracle AI Database.',
+    },
+    scopeAreas: [
+      { zh: 'AI Agent 核心原理', en: 'Core AI Agent Concepts' },
+      { zh: 'LangChain', en: 'LangChain' },
+      { zh: 'OpenAI Agents SDK', en: 'OpenAI Agents SDK' },
+      { zh: 'MCP 协议', en: 'Model Context Protocol' },
+      { zh: 'OCI Enterprise AI Agents', en: 'OCI Enterprise AI Agents' },
+      { zh: 'Oracle AI Database', en: 'Oracle AI Database' },
+    ],
+  },
+  {
     id: 'sap-certified-joule-studio-developer',
     title: {
       zh: 'SAP 认证 Joule Studio 开发者 (SAP Certified - Joule Studio Developer)',
