@@ -83,6 +83,100 @@
       margin: 0 auto;
     }
 
+    /* 顶部迁移提示条 */
+    .migration-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      background: #FFF6DC;
+      border: 1px solid #D48800;
+      border-left: 4px solid #D48800;
+      border-radius: 3px;
+      color: #1A1A1A;
+      text-decoration: none;
+      font-size: 13.5px;
+      line-height: 1.4;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .migration-banner:hover {
+      background: #FFEDBC;
+      border-color: #B37200;
+    }
+
+    .migration-banner:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    .migration-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .migration-badge {
+      display: inline-block;
+      background: #F5A623;
+      color: #1A1A1A;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .migration-text {
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    .migration-cta {
+      color: #0044BB;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.dark-mode .migration-banner {
+      background: #2A2210;
+      border-color: #D99B00;
+      color: #F2E8D5;
+    }
+
+    body.dark-mode .migration-banner:hover {
+      background: #362B14;
+      border-color: #F5A623;
+    }
+
+    body.dark-mode .migration-text {
+      color: #F2E8D5;
+    }
+
+    body.dark-mode .migration-cta {
+      color: #79B8FF;
+    }
+
+    @media (max-width: 600px) {
+      .migration-banner {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 10px 12px;
+      }
+    }
+
     /* 顶部信息头 */
     header {
       border-bottom: 1px solid var(--text);
@@ -732,7 +826,7 @@
         max-width: 100%;
         margin: 0;
       }
-      .filter-bar, .header-actions, .project-detail-box, .expand-btn {
+      .filter-bar, .header-actions, .project-detail-box, .expand-btn, .migration-banner {
         display: none !important;
       }
       .repo-badge-link, .demo-badge-link, .local-badge {
@@ -849,6 +943,14 @@
 <body>
 
   <div class="wrapper">
+
+    <a class="migration-banner" href="neo-v2/" id="migrationBanner">
+      <span class="migration-main">
+        <span class="migration-badge" data-zh="迁移提示" data-en="NOTICE">迁移提示</span>
+        <span class="migration-text" data-zh="本页已准备迁移至 neo-v2" data-en="This page is preparing to migrate to neo-v2">本页已准备迁移至 neo-v2</span>
+      </span>
+      <span class="migration-cta" data-zh="前往 neo-v2 →" data-en="Open neo-v2 →">前往 neo-v2 →</span>
+    </a>
 
     <header>
       <div class="header-top">
