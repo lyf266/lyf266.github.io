@@ -79,7 +79,7 @@
    },
    {
     "label": "架构设计与关键约束",
-    "zh": "显存占用与推理速度极致平衡；VAD 语音活动检测精准裁切首尾静音，避免尾音重复幻觉；Unix Domain Socket 进程间通信隔离监听与推理。",
+    "zh": "显存占用与推理速度的平衡；VAD 语音活动检测精准裁切首尾静音，避免尾音重复幻觉；Unix Domain Socket 进程间通信隔离监听与推理。",
     "en": "Strict balance between VRAM allocation and inference speed. Precise VAD trimming prevents trailing repetition artifacts; UDS isolates capture and inference."
    },
    {
@@ -217,8 +217,8 @@
    },
    {
     "label": "局限权衡与后续演进",
-    "zh": "目前系统已打通‘个人目标追踪 - 日志复盘 - 决策反思’的内生闭环。核心痛点在于：LifeOS 涉及现实生活的多元领域（金融市场、行为习惯、情绪心理等），当前缺乏统一且具备深度感知预测能力的‘世界模型 (World Model)’，且缺乏跨领域的严谨 Agent Harness 评测工程进行多维校准与安全约束。实现对客观世界的全局感知与高置信度前瞻指导，是系统下一阶段的核心演进方向。",
-    "en": "The internal loop of personal goal tracking, journaling, and reflection is fully operational. The current bottleneck is that LifeOS spans diverse real-world domains (markets, habits, psychology), lacking a unified World Model for holistic perception/prediction, as well as multi-domain Agent Harness engineering to calibrate and constrain agent advice. Grounding the agent with world models and safety harnesses is the primary roadmap."
+    "zh": "现状：LifeOS 子系统（目标追踪、日志复盘）在日常使用；PAI 作为覆盖生活全领域的系统愿景仍是构想/原型，未完整交付。未解决的问题很具体：跨领域数据（金融、习惯、情绪）没有统一的评估方法，模型给的建议也缺少可复现的评测来判断对错。下一步先补评测，再谈扩展。",
+    "en": "Status: the LifeOS subsystem (goal tracking, journaling, reviews) is in daily use; PAI as a whole-life system vision remains a concept/prototype, not a shipped product. Open problems are concrete: no unified evaluation across domains (markets, habits, mood), and no reproducible way to judge whether model advice was right. Next step is evaluation, not expansion."
    }
   ]
  },
@@ -266,8 +266,8 @@
   ]
  },
  {
-  "title_zh": "Hermes 多智能体网络与 Vless 节点",
-  "title_en": "Hermes Multi-Agent Network & Vless Node",
+  "title_zh": "Hermes 定时任务与云端运维",
+  "title_en": "Hermes Scheduled Jobs & Cloud Ops",
   "desc_zh": "一台 24 小时在线的云服务器，替我跑 18 个定时任务：抓晨报、盯持仓、巡检服务器。",
   "desc_en": "A 24/7 cloud server running 18 scheduled jobs for me: morning news digests, portfolio monitoring, and server health checks.",
   "data_tags": [
@@ -279,7 +279,6 @@
   "tag_labels": [
    "★ 精选",
    "VPS",
-   "Vless",
    "Debian",
    "Cron",
    "net"
@@ -290,8 +289,8 @@
   "detail_rows": [
    {
     "label": "核心痛点与问题",
-    "zh": "云端服务器自动化运维任务（定时抓取晨报、资产异动监控、系统健康巡检）繁杂，单脚本缺乏容错与状态机管理，且复杂网络环境下远程通信需要高抗审查保证。",
-    "en": "Cloud server cron routines lack centralized supervision and state management, requiring reliable, censorship-resistant remote transport."
+    "zh": "云端服务器自动化运维任务（定时抓取晨报、资产异动监控、系统健康巡检）繁杂，单脚本缺乏容错与状态机管理，失败时需要及时报警。",
+    "en": "Cloud server cron routines lack centralized supervision and state management, with timely failure alerting."
    },
    {
     "label": "AI 目标、规划与提示词设定",
@@ -300,8 +299,8 @@
    },
    {
     "label": "架构设计与硬性约束",
-    "zh": "Debian VPS + Vless 协议通信网络 + Systemd/Cron + Telegram Webhook 报警管道。践行四核分工边界（Main 战略参谋、Ops 自动化运维、Innovate 前沿实验、Intel 情报感知），任务无异常时绝对静默（杜绝无意义 Token 消耗），一旦异常截断立即全量报警。",
-    "en": "Debian VPS + Vless network + Systemd/Cron + Telegram Webhook. Quad-core role separation (Main, Ops, Innovate, Intel); strict zero-noise policy on routine success, full alerts on interruption."
+    "zh": "Debian VPS + Systemd/Cron + Telegram Webhook 报警管道。任务按战略、运维、实验、情报四类分工；无异常时静默，异常时立即全量报警。",
+    "en": "Debian VPS + Systemd/Cron + Telegram Webhook alerts. Jobs split into strategy, ops, experiment and intel roles; silent on routine success, full alerts on interruption."
    },
    {
     "label": "局限权衡与后续演进",
@@ -422,7 +421,7 @@
    },
    {
     "label": "架构设计与关键约束",
-    "zh": "实现广播级画质与零外部常驻后台进程，彻底免疫 USB 总线丢包与驱动崩溃。",
+    "zh": "零外部常驻后台进程，规避已观察到的 USB 丢包与驱动崩溃问题。",
     "en": "Broadcast-grade output with zero external background daemons, immune to USB bus packet corruption."
    },
    {
@@ -502,7 +501,7 @@
    },
    {
     "label": "架构设计与硬性约束",
-    "zh": "Python 3.11+ / Docker / Telegram Bot API / Gemini 模型 / Notion API / Obsidian REST API。单一消息单次分类路由——任务项注入 Notion 待办看板，思考日记项注入 Obsidian 每日日记流，实现零心智负担沉淀。",
+    "zh": "Python 3.11+ / Docker / Telegram Bot API / Gemini 模型 / Notion API / Obsidian REST API。单一消息单次分类路由——任务项注入 Notion 待办看板，思考日记项注入 Obsidian 每日日记流，随手记录、自动归档。",
     "en": "Python + Docker + Telegram Bot + Gemini API + Notion + Obsidian. Single-shot intent classification routing tasks to Notion and reflections to Obsidian daily logs."
    },
    {
@@ -548,8 +547,8 @@
    },
    {
     "label": "局限权衡与后续演进",
-    "zh": "痛点在于缺乏医药专业领域的垂直大模型，且缺乏严谨的医疗级 Agent Harness 评估工程（指导意见置信度难以把控）。后续演进规划：构建专业医疗检索与评测框架（Medical Harness），主动对接权威医学指南、药典与权威医学网站，输出必须具备可直接跳转、可追溯查验的官方文献引用，支持严格的人工核验，确保健康建议安全可信。",
-    "en": "The primary pain point is the absence of medical-domain models and a rigorous Medical Agent Harness to guarantee clinical-grade confidence. Roadmap: develop a specialized medical retrieval & eval harness querying authoritative medical guidelines and pharmacopeias, mandating traceable citations and links to authoritative portals for human verification."
+    "zh": "痛点在于缺乏医药专业领域的可靠数据源与评测方法，模型建议的置信度难以把控。后续规划：对接权威医学指南与药典，输出必须带可跳转、可查验的官方文献引用，支持人工核验。",
+    "en": "The pain point is the lack of reliable medical sources and evaluation methods; model advice confidence is hard to control. Roadmap: connect authoritative guidelines and pharmacopeias, require traceable citations, and support human verification."
    }
   ]
  },
@@ -591,7 +590,7 @@
    },
    {
     "label": "局限权衡与后续演进",
-    "zh": "牺牲了远距离视距渲染以换取极致低带宽，适合局域或固定小圈子联机场景。",
+    "zh": "牺牲远距离视距渲染以换取低带宽，适合局域或固定小圈子联机场景。",
     "en": "Compromised extreme render distance for ultra-low bandwidth consumption."
    }
   ]
@@ -655,7 +654,7 @@
   "detail_rows": [
    {
     "label": "核心痛点与问题",
-    "zh": "脱离 Windows 生态依赖，建立安全、抗审查、高可用的日常开发与云端工作环境。",
+    "zh": "脱离 Windows 生态依赖，建立安全、高可用的日常开发与云端工作环境。",
     "en": "Transitioning from Windows to Linux; building a secure, uncensored, high-availability workstation and cloud environment."
    },
    {

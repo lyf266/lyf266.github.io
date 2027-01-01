@@ -1788,12 +1788,62 @@
     </div>
 
     <div class="project-grid">
-      <!-- 案例 1: POI 个人机遇感知 -->
+      <!-- 案例 1: Afterimage（已交付，每天在用） -->
+      <article class="project-card">
+        <div class="project-visual">
+          <div class="visual-label">
+            <span>LINUX / LOCAL AI</span>
+            <span>01 / AFTERIMAGE</span>
+          </div>
+          <div class="visual-flow">
+            <div class="flow-unit">
+              <svg class="icon"><use href="#i-monitor"/></svg>
+              <span data-zh="窗口与键鼠活动" data-en="Window &amp; input activity">窗口与键鼠活动</span>
+            </div>
+            <svg class="icon flow-arrow"><use href="#i-arrow-right"/></svg>
+            <div class="flow-unit">
+              <svg class="icon"><use href="#i-database"/></svg>
+              <span data-zh="本地脱敏存储" data-en="Local redacted store">本地脱敏存储</span>
+            </div>
+            <svg class="icon flow-arrow"><use href="#i-arrow-right"/></svg>
+            <div class="flow-unit">
+              <svg class="icon"><use href="#i-brain"/></svg>
+              <span data-zh="每日复盘" data-en="Daily review">每日复盘</span>
+            </div>
+          </div>
+          <div class="visual-index">01</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="category">LINUX / LOCAL AI</span>
+            <span class="status-badge" data-zh="已交付 · 每天在用" data-en="Shipped · used daily">已交付 · 每天在用</span>
+          </div>
+          <h3 data-zh="Afterimage (残影)" data-en="Afterimage">Afterimage (残影)</h3>
+          <p data-zh="不截图、不记按键：KWin 脚本记窗口焦点、evdev 只统计打字速度和鼠标位移，数据脱敏后存本地 SQLite，再用本地或云端模型生成日报。选这条路线是因为截屏类工具既吃资源又把隐私送上云；实际收益是每天有一份能回溯的精力记录，常驻内存 &lt;20MB。" data-en="No screenshots, no keystroke logging: a KWin script tracks window focus, evdev counts typing speed and mouse distance only, data is redacted into local SQLite, then a local or cloud model writes the daily review. Chosen because screenshot trackers are heavy and ship privacy to the cloud; the payoff is a searchable daily record at &lt;20MB resident memory.">不截图、不记按键：KWin 脚本记窗口焦点、evdev 只统计打字速度和鼠标位移，数据脱敏后存本地 SQLite，再用本地或云端模型生成日报。选这条路线是因为截屏类工具既吃资源又把隐私送上云；实际收益是每天有一份能回溯的精力记录，常驻内存 &lt;20MB。</p>
+          <div class="techs">
+            <span class="tech">Python</span>
+            <span class="tech">KWin 6</span>
+            <span class="tech">evdev</span>
+            <span class="tech">SQLite</span>
+            <span class="tech">Ollama</span>
+          </div>
+          <div class="card-footer">
+            <button class="text-link case-open" data-case="afterimage">
+              <span data-zh="查看工程案例" data-en="View Case Study">查看工程案例</span>
+              <svg class="icon"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="ext-links">
+              <a href="https://github.com/lyf266/Afterimage" target="_blank" rel="noopener noreferrer" class="ext-badge"><svg class="icon" style="width:14px;height:14px"><use href="#i-git"/></svg>GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <!-- 案例 2: POI 个人机遇感知 -->
       <article class="project-card">
         <div class="project-visual">
           <div class="visual-label">
             <span>AI WORKFLOW / AUTOMATION</span>
-            <span>01 / POI</span>
+            <span>02 / POI</span>
           </div>
           <div class="visual-flow">
             <div class="flow-unit">
@@ -1811,15 +1861,15 @@
               <span data-zh="机会推送" data-en="Alerts">机会推送</span>
             </div>
           </div>
-          <div class="visual-index">01</div>
+          <div class="visual-index">02</div>
         </div>
         <div class="card-body">
           <div class="card-meta">
             <span class="category">AI / AUTOMATION</span>
-            <span class="status-badge" data-zh="日常运行中" data-en="Running daily">日常运行中</span>
+            <span class="status-badge" data-zh="MVP · 个人使用中" data-en="MVP · personal use">MVP · 个人使用中</span>
           </div>
-          <h3 data-zh="Personal Opportunity Intelligence (POI)" data-en="Personal Opportunity Intelligence (POI)">Personal Opportunity Intelligence (POI)</h3>
-          <p data-zh="每天自动从几十个信息源里筛出值得看的内容和机会，推送到手机上。" data-en="Filters dozens of feeds daily and pushes worthwhile reads and opportunities to your phone.">每天自动从几十个信息源里筛出值得看的内容和机会，推送到手机上。</p>
+          <h3 data-zh="Personal Opportunity Intelligence (POI) — MVP" data-en="Personal Opportunity Intelligence (POI)">Personal Opportunity Intelligence (POI)</h3>
+          <p data-zh="MVP：RSS/Atom 定时抓取多源信息，URL 与哈希去重后按关键词、来源质量等规则加权打分，达标条目推 Telegram 并同步 Notion。用规则而不是模型打分，因为每条推送要能说清为什么入选；实际收益是少手动刷几十个网站，代价是召回率没系统测过，资格与截止仍以官网为准。" data-en="MVP: scheduled RSS/Atom polling, URL/hash dedupe, then rule-weighted scoring (keywords, source quality); items above threshold go to Telegram and Notion. Rules instead of a model, so every push can explain why it qualified. Payoff: less manual checking of dozens of sites; cost: recall is not systematically measured, official pages remain authoritative.">MVP：RSS/Atom 定时抓取多源信息，URL 与哈希去重后按关键词、来源质量等规则加权打分，达标条目推 Telegram 并同步 Notion。用规则而不是模型打分，因为每条推送要能说清为什么入选；实际收益是少手动刷几十个网站，代价是召回率没系统测过，资格与截止仍以官网为准。</p>
           <div class="techs">
             <span class="tech">Python</span>
             <span class="tech">RSS</span>
@@ -1836,12 +1886,12 @@
           </div>
         </div>
       </article>
-      <!-- 案例 2: Personal LifeOS -->
+      <!-- 案例 3: Personal LifeOS -->
       <article class="project-card">
         <div class="project-visual">
           <div class="visual-label">
             <span>AI KNOWLEDGE</span>
-            <span>02 / LIFEOS</span>
+            <span>03 / PAI</span>
           </div>
           <div class="visual-flow">
             <div class="flow-unit">
@@ -1859,15 +1909,15 @@
               <span data-zh="生成复盘" data-en="Review">生成复盘</span>
             </div>
           </div>
-          <div class="visual-index">02</div>
+          <div class="visual-index">03</div>
         </div>
         <div class="card-body">
           <div class="card-meta">
             <span class="category">AI / KNOWLEDGE</span>
-            <span class="status-badge" data-zh="日常运行中" data-en="Running daily">日常运行中</span>
+            <span class="status-badge" data-zh="系统愿景 · 原型探索" data-en="Vision · prototype">系统愿景 · 原型探索</span>
           </div>
-          <h3 data-zh="Personal LifeOS (Project PAI)" data-en="Personal LifeOS (Project PAI)">Personal LifeOS (Project PAI)</h3>
-          <p data-zh="让 AI 记住长期目标与日志的个人系统：事实存数据库、语义走向量，定时生成复盘。" data-en="A personal system that gives AI long-term memory: facts in a database, semantics in vectors, scheduled reviews.">让 AI 记住长期目标与日志的个人系统：事实存数据库、语义走向量，定时生成复盘。</p>
+          <h3 data-zh="Personal LifeOS (Project PAI) — 构想/原型" data-en="Personal LifeOS (Project PAI)">Personal LifeOS (Project PAI)</h3>
+          <p data-zh="构想/原型，未完整交付：想验证的是「事实存数据库、语义走向量检索、定时生成复盘」能否让 AI 跨会话记住长期目标。已在用的子系统是 LifeOS（项目与知识库管理）；PAI 是覆盖生活全领域的更大愿景，目前只有原型和设计笔记，没有交付成可用产品。" data-en="Vision/prototype, not a shipped product: testing whether facts-in-a-database plus vector retrieval plus scheduled reviews can give AI memory of long-term goals across sessions. The subsystem actually in daily use is LifeOS (project and knowledge management); PAI is the larger whole-life vision, currently prototype and design notes only.">构想/原型，未完整交付：想验证的是「事实存数据库、语义走向量检索、定时生成复盘」能否让 AI 跨会话记住长期目标。已在用的子系统是 LifeOS（项目与知识库管理）；PAI 是覆盖生活全领域的更大愿景，目前只有原型和设计笔记，没有交付成可用产品。</p>
           <div class="techs">
             <span class="tech">Python</span>
             <span class="tech">FastAPI</span>
@@ -1885,12 +1935,12 @@
           </div>
         </div>
       </article>
-      <!-- 案例 3: Hermes 定时任务管家 -->
+      <!-- 案例 4: Hermes 定时任务管家 -->
       <article class="project-card">
         <div class="project-visual">
           <div class="visual-label">
             <span>LINUX OPS</span>
-            <span>03 / HERMES</span>
+            <span>04 / HERMES</span>
           </div>
           <div class="visual-flow">
             <div class="flow-unit">
@@ -1908,7 +1958,7 @@
               <span data-zh="异常报警" data-en="Alert">异常报警</span>
             </div>
           </div>
-          <div class="visual-index">03</div>
+          <div class="visual-index">04</div>
         </div>
         <div class="card-body">
           <div class="card-meta">
@@ -1916,7 +1966,7 @@
             <span class="status-badge" data-zh="日常运行中" data-en="Running daily">日常运行中</span>
           </div>
           <h3 data-zh="Hermes 自动化运维网络与云端基建" data-en="Hermes Automated Ops Network">Hermes 自动化运维网络与云端基建</h3>
-          <p data-zh="云服务器上的定时任务管家：抓晨报、盯持仓、巡检服务器，异常推送到手机。" data-en="A scheduled-job butler on a cloud server: morning digests, portfolio watch, health checks, alerts to your phone.">云服务器上的定时任务管家：抓晨报、盯持仓、巡检服务器，异常推送到手机。</p>
+          <p data-zh="Debian VPS 上 18 个 Cron/Systemd 定时任务：抓晨报、盯持仓、巡检服务器。设计选择是「正常静默、异常全量报警」——无异常不发消息，失败才推 Telegram 并附错误信息；实际收益是手机上没有日常噪音，真出事时第一时间知道。" data-en="18 Cron/systemd jobs on a Debian VPS: morning digests, portfolio watch, health checks. Design choice: silent on success, full alert on failure via Telegram with the error attached. Payoff: no daily noise on the phone, immediate signal when something actually breaks.">Debian VPS 上 18 个 Cron/Systemd 定时任务：抓晨报、盯持仓、巡检服务器。设计选择是「正常静默、异常全量报警」——无异常不发消息，失败才推 Telegram 并附错误信息；实际收益是手机上没有日常噪音，真出事时第一时间知道。</p>
           <div class="techs">
             <span class="tech">Debian</span>
             <span class="tech">Cron / Systemd</span>
@@ -1929,55 +1979,6 @@
             </button>
             <div class="ext-links">
               <a href="https://github.com/lyf266/hermes" target="_blank" rel="noreferrer" class="ext-badge"><svg class="icon" style="width:14px;height:14px"><use href="#i-git"/></svg>GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <!-- 案例 4: Linux 工作站与 VPS -->
-      <article class="project-card">
-        <div class="project-visual">
-          <div class="visual-label">
-            <span>LINUX INFRA</span>
-            <span>04 / WORKSTATION</span>
-          </div>
-          <div class="visual-flow">
-            <div class="flow-unit">
-              <svg class="icon"><use href="#i-monitor"/></svg>
-              <span data-zh="主力机" data-en="Workstation">主力机</span>
-            </div>
-            <svg class="icon flow-arrow"><use href="#i-arrow-right"/></svg>
-            <div class="flow-unit">
-              <svg class="icon"><use href="#i-globe"/></svg>
-              <span data-zh="域名网络" data-en="DNS & net">域名网络</span>
-            </div>
-            <svg class="icon flow-arrow"><use href="#i-arrow-right"/></svg>
-            <div class="flow-unit">
-              <svg class="icon"><use href="#i-check"/></svg>
-              <span data-zh="证书自动化" data-en="Auto TLS">证书自动化</span>
-            </div>
-          </div>
-          <div class="visual-index">04</div>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="category">LINUX / INFRA</span>
-            <span class="status-badge" data-zh="系统工程加固" data-en="Hardened setup">系统工程加固</span>
-          </div>
-          <h3 data-zh="Linux 工作站与 VPS 网络搭建 (工程积累)" data-en="Linux Workstation & VPS Networking">Linux 工作站与 VPS 网络搭建 (工程积累)</h3>
-          <p data-zh="自己动手搭的开发环境：Arch Linux 主力机 + Debian 云服务器，域名、CDN、证书全套打通。" data-en="Hand-built dev environment: Arch Linux workstation plus Debian VPS — DNS, CDN and certificates all wired up.">自己动手搭的开发环境：Arch Linux 主力机 + Debian 云服务器，域名、CDN、证书全套打通。</p>
-          <div class="techs">
-            <span class="tech">Arch Linux</span>
-            <span class="tech">Debian</span>
-            <span class="tech">Cloudflare</span>
-            <span class="tech">Let’s Encrypt</span>
-          </div>
-          <div class="card-footer">
-            <button class="text-link case-open" data-case="linux-vps-infra">
-              <span data-zh="查看工程案例" data-en="View Case Study">查看工程案例</span>
-              <svg class="icon"><use href="#i-arrow-right"/></svg>
-            </button>
-            <div class="ext-links">
-              
             </div>
           </div>
         </div>
@@ -2134,7 +2135,7 @@
             <span class="archive-star" title="重点精选">★</span>
             <span class="archive-title" data-zh="Personal LifeOS (Project PAI)" data-en="Personal LifeOS (Project PAI)">Personal LifeOS (Project PAI)</span>
           </div>
-          <div class="archive-desc" data-zh="个人目标、日志与反思管理系统。本地与远程云服务器双端运行，通过定时任务调用模型生成周期复盘。" data-en="Personal workflow for goals, journaling and periodic reflection via synced SQLite, Telegram and scheduled reviews.">个人目标、日志与反思管理系统。本地与远程云服务器双端运行，通过定时任务调用模型生成周期复盘。</div>
+          <div class="archive-desc" data-zh="构想/原型：个人目标、日志与反思管理。已在用的子系统是 LifeOS；PAI 为更大范围的系统愿景，未完整交付。" data-en="Personal workflow for goals, journaling and periodic reflection via synced SQLite, Telegram and scheduled reviews.">个人目标、日志与反思管理系统。本地与远程云服务器双端运行，通过定时任务调用模型生成周期复盘。</div>
         </div>
         <span class="archive-type">AI / KNOWLEDGE</span>
         <div class="archive-actions">
@@ -3054,9 +3055,9 @@ const caseData = {
 
   'poi': {
     category: 'AI WORKFLOW / AUTOMATION / 02',
-    title_zh: 'Personal Opportunity Intelligence (POI)',
-    title_en: 'Personal Opportunity Intelligence (POI)',
-    intro_zh: '将分散在多个信息源中的开源资助、竞赛、奖学金与实习招聘整理成可筛选、可追踪的结构化清单，减少反复手动搜索与整理的成本。',
+    title_zh: 'Personal Opportunity Intelligence (POI) — MVP',
+    title_en: 'Personal Opportunity Intelligence (POI) — MVP',
+    intro_zh: 'MVP，个人使用中：将分散在多个信息源中的开源资助、竞赛、奖学金与实习招聘整理成可筛选、可追踪的结构化清单。规则打分而非模型打分，每条推送可解释入选原因；召回率尚未系统测量。',
     intro_en: 'Aggregates open-source grants, competitions, scholarships, and internships from fragmented feeds into a structured, prioritized stream, reducing manual search friction.',
     problem_zh: '官方网站、高校通知与行业资讯分散在各处，截止日期各不相同，人工逐个网站刷新检索极易产生遗漏，且大量条目属于无关冗余信息。',
     problem_en: 'Notices are scattered across dozens of portals and blogs with varying deadlines. Manual polling wastes cognitive bandwidth, with many feeds being low-relevance noise.',
@@ -3104,7 +3105,7 @@ const caseData = {
     intro_en: 'Troubleshooting Linux streaming setup: resolving webcam decode crashes, transparent WebM alpha rendering anomalies, and scene coordinate offsets.',
     problem_zh: '特定 USB 摄像头在默认 MJPEG 格式下，遇到总线坏包易触发 FFmpeg 软解死循环；叠加 WebM 透明动效时 GPU 硬解码会丢弃 alpha 通道导致抠像全黑；OBS 重载场景时相对坐标计算容易使图层漂移至中心。',
     problem_en: 'On specific webcam hardware, corrupted USB packets during MJPEG decode triggered FFmpeg crash loops; NVDEC hardware decoding stripped WebM alpha channels (rendering cutouts opaque black); OBS scene reloads drifted items due to pos_rel coordinates.',
-    approach_zh: '改用未压缩 YUYV 4:2:2 原始像素直采以彻底绕过易错的软解；配置 udev 规则禁用摄像头的 USB autosuspend；WebM 视频强制采用 libvpx 软解保留 32 位全透明通道；双向校准 pos 绝对坐标与 pos_rel 归一化坐标；编写 OBS 进程内 Lua 脚本驱动动态时间。',
+    approach_zh: '改用未压缩 YUYV 4:2:2 原始像素直采，绕开易错的软解；配置 udev 规则禁用摄像头的 USB autosuspend；WebM 视频强制采用 libvpx 软解保留 32 位全透明通道；双向校准 pos 绝对坐标与 pos_rel 归一化坐标；编写 OBS 进程内 Lua 脚本驱动动态时间。',
     approach_en: 'Switched to uncompressed YUYV 4:2:2 raw capture to bypass software decoding; configured udev rules disabling USB autosuspend; forced libvpx software decode for WebM to retain 32-bit alpha transparency; calibrated pos/pos_rel coordinates; wrote in-process Lua scripts for dynamic clocks.',
     steps_zh: ['YUYV 原始直采', 'udev 禁休眠', '坐标双向校准', '长时间推流测试'],
     steps_en: ['YUYV Raw Capture', 'udev Hardening', 'Coordinate Sync', 'Stream Stability Run'],
@@ -3163,9 +3164,9 @@ const caseData = {
 
   'pai': {
     category: 'AI / KNOWLEDGE / 06',
-    title_zh: 'Personal LifeOS (Project PAI)',
-    title_en: 'Personal LifeOS (Project PAI)',
-    intro_zh: '个人目标、日志与反思管理系统。本地与远程云服务器双端基于 SQLite 运行，通过 Telegram 与定时任务调度模型生成周期复盘。',
+    title_zh: 'Personal LifeOS (Project PAI) — 构想/原型',
+    title_en: 'Personal LifeOS (Project PAI) — Vision/Prototype',
+    intro_zh: '系统愿景与原型探索，未完整交付。已在用的子系统是 LifeOS（目标、日志与反思管理，本地与云服务器双端 SQLite + Telegram 输入 + 定时复盘）；PAI 是把这套做法扩展到生活全领域的构想，目前停留在原型验证。',
     intro_en: 'Personal workflow for goals, daily journaling and weekly reflection, synchronizing state across local workstation and remote VPS.',
     problem_zh: '个人学习任务、灵感记录与周期复盘散落在各种商业软件中，数据格式不开放，也缺乏统一的生命周期追踪与定时自我复盘提醒。',
     problem_en: 'Goals, task notes, and reflections were scattered across closed SaaS tools, making automated status tracking and longitudinal review cumbersome.',
@@ -3173,7 +3174,7 @@ const caseData = {
     approach_en: 'Lightweight FastAPI and SQLite backend with Telegram bot integration for low-friction logging. Scheduled cron jobs trigger LLMs to summarize logs into weekly/monthly reflection reports.',
     steps_zh: ['Telegram 输入', '双端 SQLite 存储', '定时任务触发', '结构化复盘生成'],
     steps_en: ['Telegram Ingestion', 'Dual SQLite Sync', 'Cron Trigger', 'Structured Summary'],
-    evidence_zh: '【实际应用】长期用于个人日程与学习复盘，沉淀了持续的日记与目标记录；不涉及虚夸的商业用户规模指标。',
+    evidence_zh: '【实际应用】LifeOS 子系统长期用于个人日程与学习复盘；PAI 整体仍是构想/原型，没有完整交付，也不涉及商业用户规模指标。',
     evidence_en: '[Application] Used continuously for personal task reflection and progress tracking; avoiding fabricated business adoption metrics.',
     limits_zh: '双端数据同步目前基于增量备份与脚本触发，高并发时需防范写入冲突；复盘深度受制于提示词规范。',
     limits_en: 'Cross-node synchronization currently relies on incremental backups; reflection depth depends on prompt quality.',
@@ -3506,7 +3507,7 @@ const caseData = {
     category: 'WEB / AUTOMATION / 22',
     title_zh: '通义千问导出助手 (qianwen-export-helper)',
     title_en: 'Qianwen Export Helper',
-    intro_zh: '专为通义千问（音视频速读 / 听悟记录）打造的自动化导出油猴脚本。彻底解决手动点选繁琐、音频下载导致页面跳转打断工作流，以及文件名乱码哈希的痛点。',
+    intro_zh: '专为通义千问（音视频速读 / 听悟记录）打造的自动化导出油猴脚本。解决手动点选繁琐、音频下载导致页面跳转打断工作流，以及文件名乱码哈希的痛点。',
     intro_en: 'Tampermonkey automation userscript for Tongyi Qianwen audio/video meetings. Eliminates manual clicks, download-induced page redirects, and obscure UUID filenames.',
     problem_zh: '导出千问长记录时，每次都需要手动配置 3 个选项与格式；音频直链触发浏览器跳转留下空白页；大体积音频传输过程中若切换页面易中断丢失，且官方下载名均为哈希乱码。',
     problem_en: 'Exporting meeting digests requires repetitive manual option toggling. Audio links trigger disruptive page redirects, large audio downloads fail silently upon navigation, and files save as obscure UUIDs.',

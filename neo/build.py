@@ -72,8 +72,8 @@ ARCHIVE = [
   "自己动手搭的开发环境：主力机 Arch Linux + Debian 云服务器，配好域名解析、CDN 和证书自动化。",
   "Hand-built dev environment: Arch Linux workstation plus Debian VPS, with DNS, CDN and auto TLS."),
  ("银行从业", "web", "WEB / LEARNING",
-  "银行从业刷题网站：710 道题（2 套真题 + 回忆版/改编/自编题），错题自动生成 Anki 记忆卡片。",
-  "Banking exam practice site: 710 questions (2 real sets plus recalled, adapted and self-written items); wrong answers become Anki cards."),
+  "银行从业刷题网站：全量 1003 题矩阵（2 套真题 + 110 张反过拟合对比卡 + 规定数字时限记忆包 + 回忆版/改编/自编题），错题自动生成 Anki 记忆卡片。",
+  "Banking exam practice site: 1003-question matrix (2 real sets + 110 anti-overfitting contrast cards + statutory timeframe deck + recalled/adapted/self-written items); wrong answers become Anki cards."),
  ("Whisper", "ai", "LINUX / AI",
   "Linux 上好用的全局语音输入法很少，所以自己做了一个：按快捷键说话就变成文字，模型常驻本地，无需联网。",
   "A rare thing on Linux — a system-wide voice input: hotkey, speak, text appears; model stays resident locally."),
@@ -156,7 +156,7 @@ print(f'archive: {len(items_html)} items injected')
 CASES = {
  "poi": {
   "zh": {"category": "AI / 工作流 / 01", "title": "Personal Opportunity Intelligence",
-   "intro": "将分散在多个信息源中的机会整理成可筛选、可追踪的清单。重点是减少手动收集和重复浏览，而不是增加 AI 输出。",
+   "intro": "MVP，个人使用中：将分散在多个信息源中的机会整理成可筛选、可追踪的清单。规则打分，每条推送可解释入选原因；召回率尚未系统测量。",
    "problem": "奖学金、开源资助、竞赛与岗位信息分散在不同网站，需要反复搜索、核对资格并记录截止时间，信噪比很低。",
    "approach": "用 RSS / Atom 采集信息源，解析并去重条目，再按一组明确的规则维度加权评分；达到阈值的机会推送到 Telegram 和 Notion。",
    "steps": ["多源采集", "解析去重", "规则评分", "推送追踪"],
@@ -173,7 +173,7 @@ CASES = {
    "tech": "Python · RSS / Atom · Telegram Bot · Notion API"}},
  "lifeos": {
   "zh": {"category": "AI / 知识库 / 02", "title": "Personal LifeOS (Project PAI)",
-   "intro": "让 AI 记住长期目标与日志的个人系统：事实存数据库、语义走向量，定时生成复盘，而不是每次对话都从零开始。",
+   "intro": "构想/原型，未完整交付：验证事实存数据库、语义走向量、定时复盘能否让 AI 跨会话记住长期目标。已在用的子系统是 LifeOS。",
    "problem": "对话式 AI 随会话结束而遗忘，长期使用出现上下文漂移、多会话割裂；个人目标缺乏持续跟踪，复盘靠自觉。",
    "approach": "FastAPI 后端 + PostgreSQL 存规范事实 + Qdrant 存语义向量；检索优先于推理，定时任务触发复盘生成。",
    "steps": ["记录日志", "事实/向量检索", "生成复盘", "决策参考"],
@@ -271,7 +271,7 @@ def _card(idx, vlabel, vcode, flows, cat, status_zh, status_en, title, dzh, den,
 NEW_CARDS = {
  "exam": _card("02", "AI KNOWLEDGE", "LIFEOS",
     [("i-target", "记录目标", "Log goals"), ("i-database", "检索记忆", "Retrieve"), ("i-brain", "生成复盘", "Review")],
-    "AI / KNOWLEDGE", "进行中", "Active", "Personal LifeOS (Project PAI)",
+    "AI / KNOWLEDGE", "构想/原型", "Vision/Prototype", "Personal LifeOS (Project PAI) — 构想/原型",
     "让 AI 记住长期目标与日志的个人系统：事实存数据库、语义走向量，定时生成复盘。",
     "A personal system that gives AI long-term memory: facts in a database, semantics in vectors, scheduled reviews.",
     ["Python", "FastAPI", "PostgreSQL", "Qdrant"], "lifeos"),
