@@ -5,18 +5,85 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
   // TOP 8 FLAGSHIP SYSTEMS (tier: 'flagship')
   // =========================================================================
   {
-    id: 'poi',
+    id: 'afterimage',
     index: '01',
+    tier: 'flagship',
+    diagramId: 'afterimage',
+    categories: ['linux', 'ai'],
+    title: {
+      zh: 'Afterimage (残影)',
+      en: 'Afterimage (Wayland Cognitive Telemetry)',
+    },
+    summary: {
+      zh: '已交付、每天在用：不截图、不记按键，KWin 记窗口焦点、evdev 只统计打字速度与鼠标位移，脱敏存本地后生成日报。常驻内存 <20MB。',
+      en: 'Shipped and used daily: no screenshots, no keystroke logging. KWin tracks window focus, evdev counts typing speed and mouse distance, redacted local data becomes a daily review. <20MB resident.',
+    },
+    tags: ['Python', 'KWin 6', 'evdev', 'SQLite WAL', 'Ollama'],
+    miniFlow: [
+      { zh: 'KWin + 盲 evdev', en: 'KWin + Blind evdev' },
+      { zh: '正则脱敏 + WAL', en: 'Sanitize + WAL DB' },
+      { zh: 'AI 复盘 & Ask CLI', en: 'AI Digest & Ask' },
+    ],
+    links: [
+      {
+        label: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
+        url: 'https://github.com/lyf266/Afterimage',
+        kind: 'github',
+      },
+    ],
+    specs: [
+      {
+        label: { zh: '实测资源', en: 'Measured Footprint' },
+        value: {
+          zh: '守护进程常驻内存 <20MB RAM，CPU 占用 <0.1%，零截屏',
+          en: 'Daemon <20MB RAM, <0.1% CPU, zero screenshots',
+        },
+      },
+      {
+        label: { zh: '隐私与隔离', en: 'Privacy & Isolation' },
+        value: {
+          zh: '正则脱敏密钥 + 只读 /tmp 快照查询；指标属行为启发式，非医学测量',
+          en: 'Regex secret scrubbing + mode=ro /tmp snapshot; behavioral heuristics only, non-medical',
+        },
+      },
+    ],
+    detailRows: [
+      {
+        label: { zh: '核心痛点与问题', en: 'Core Problem' },
+        value: {
+          zh: '传统时间统计工具仅输出生硬时长数字且常依赖高耗能截屏，无法反映专注连续性、打断碎裂度与注意力残留成本。',
+          en: 'Conventional time trackers only report raw hour counts or rely on heavy screenshot polling without capturing focus streaks or context-switch fragmentation.',
+        },
+      },
+      {
+        label: { zh: '架构设计与硬性约束', en: 'Architecture & Constraints' },
+        value: {
+          zh: 'KWin 6 事件驱动脚本（5s 心跳，零截屏）+ Linux evdev 盲计数（只统计 KPM 击键速率与鼠标位移米数，绝不存键码坐标）+ 内存缓冲合并写入 SQLite WAL（定期 TRUNCATE）。分析前经正则剔除 API Key 与路径，通过 /tmp 只读副本隔离查询。',
+          en: 'Event-driven KWin 6 script (5s heartbeat, zero screenshots) + blind evdev counters (KPM & mouse meters only, zero keycodes) + buffered SQLite WAL with TRUNCATE checkpoints. Regex strips secrets/paths before analysis via read-only /tmp snapshots.',
+        },
+      },
+      {
+        label: { zh: '验证与边界声明', en: 'Verification & Disclaimer' },
+        value: {
+          zh: '仓库内建 65 项单元测试覆盖脱敏、会话聚类与只读快照隔离；支持 100% 本地 Ollama (qwen2.5:7b) 离线复盘。注：精力与疲劳指标严格属于行为数据启发式估算，绝非医学或心理临床测量。',
+          en: 'Backed by 65 unit tests covering sanitization, clustering, and snapshot isolation; supports 100% offline Ollama analysis. Note: focus/fatigue scores are behavioral heuristics only, not clinical or psychological measurements.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'poi',
+    index: '02',
     tier: 'flagship',
     diagramId: 'poi',
     categories: ['ai', 'data'],
     title: {
-      zh: 'Personal Opportunity Intelligence (POI)',
-      en: 'Personal Opportunity Intelligence (POI)',
+      zh: 'Personal Opportunity Intelligence (POI) — MVP',
+      en: 'Personal Opportunity Intelligence (POI) — MVP',
     },
     summary: {
-      zh: '每天自动从 9 大维度官方源筛出值得申请的奖学金、开源资助与机会，按 7 维加权公式打分后推送到手机。',
-      en: 'Concurrently polls 9 official feed dimensions daily, scores opportunities with a deterministic 7D formula, and pushes matches to your phone.',
+      zh: 'MVP，个人使用中：每天从 9 大维度官方源筛机会，规则加权打分（不用模型打分，每条推送可解释入选原因），达标推手机。召回率尚未系统测量，资格与截止以官网为准。',
+      en: 'MVP in personal use: polls 9 official feed dimensions daily, rule-weighted scoring (no model scoring, so every push explains why it qualified). Recall not systematically measured; official pages remain authoritative.',
     },
     tags: ['Python', 'RSS / Atom', '7D Scoring', 'Telegram', 'Notion API'],
     miniFlow: [
@@ -73,17 +140,17 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
   },
   {
     id: 'pai',
-    index: '02',
+    index: '03',
     tier: 'flagship',
     diagramId: 'pai',
     categories: ['ai', 'data'],
     title: {
-      zh: 'Personal LifeOS (Project PAI)',
-      en: 'Personal LifeOS (Project PAI)',
+      zh: 'Personal LifeOS (Project PAI) — 构想/原型',
+      en: 'Personal LifeOS (Project PAI) — Vision/Prototype',
     },
     summary: {
-      zh: '帮 AI 记住长期目标与日志的个人系统：PostgreSQL 存规范事实，Qdrant 存语义向量，定时自动生成复盘报告。',
-      en: 'Personal system giving AI persistent memory: PostgreSQL for canonical facts, Qdrant for semantic recall, and scheduled reviews.',
+      zh: '构想/原型，未完整交付：验证 PostgreSQL 存事实、Qdrant 存向量、定时复盘能否让 AI 跨会话记住长期目标。已在用的子系统是 LifeOS（项目与知识库管理）。',
+      en: 'Vision/prototype, not shipped: testing whether PostgreSQL facts plus Qdrant vectors plus scheduled reviews give AI cross-session memory of long-term goals. The subsystem in daily use is LifeOS.',
     },
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Qdrant', 'MCP'],
     miniFlow: [
@@ -132,27 +199,27 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       {
         label: { zh: '局限权衡与后续演进', en: 'Trade-offs & Roadmap' },
         value: {
-          zh: '目前已打通“目标追踪—日志复盘—决策反思”内生闭环；当前缺乏覆盖金融、习惯等跨领域的统一世界模型与严谨 Agent Harness 评测体系，是下一阶段核心演进方向。',
-          en: 'The internal loop of goal tracking, journaling, and reflection works daily. Next stage addresses the lack of a unified cross-domain World Model and multi-domain Agent Harness evaluation suites.',
+          zh: '现状：LifeOS 子系统在日常使用，PAI 整体仍是构想/原型。未解决的问题很具体：跨领域数据没有统一评估方法，模型建议缺少可复现评测判断对错。下一步先补评测，再谈扩展。',
+          en: 'Status: LifeOS subsystem in daily use; PAI overall remains concept/prototype. Open problems: no unified cross-domain evaluation, no reproducible way to judge model advice. Next step is evaluation, not expansion.',
         },
       },
     ],
   },
   {
     id: 'hermes',
-    index: '03',
+    index: '04',
     tier: 'flagship',
     diagramId: 'hermes',
     categories: ['ai', 'linux'],
     title: {
-      zh: 'Hermes 多智能体网络与 Vless 节点',
-      en: 'Hermes Multi-Agent Network & Vless Node',
+      zh: 'Hermes 定时任务与云端运维',
+      en: 'Hermes Scheduled Jobs & Cloud Ops',
     },
     summary: {
       zh: '24 小时在线的 Debian 云服务器运维矩阵，托管 18 个定时任务（抓晨报、盯持仓、巡检），仅在异常时实时报警。',
       en: '24/7 Debian VPS ops matrix orchestrating 18 scheduled jobs (digests, portfolio watch, server checks) with zero-noise alerting.',
     },
-    tags: ['Debian', 'Systemd / Cron', 'Vless', 'Telegram Webhook', 'Ops'],
+    tags: ['Debian', 'Systemd / Cron', 'Telegram Webhook', 'Ops'],
     miniFlow: [
       { zh: '18 路 Cron 调度', en: '18 Cron Pipelines' },
       { zh: '四核职责矩阵', en: 'Quad-Core Matrix' },
@@ -185,15 +252,15 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       {
         label: { zh: '核心痛点与问题', en: 'Core Problem' },
         value: {
-          zh: '云端定时任务（晨报抓取、资产异动监控、健康巡检）繁杂，单脚本缺乏容错与状态管理，且复杂网络环境下远程通信需要稳定抗审查链路。',
-          en: 'Cloud cron routines lacked unified supervision and failure reporting, while remote ops required censorship-resistant transport.',
+          zh: '云端定时任务（晨报抓取、资产异动监控、健康巡检）繁杂，单脚本缺乏容错与状态管理，失败了没人知道。',
+          en: 'Cloud cron routines lacked unified supervision and failure reporting; silent failures went unnoticed.',
         },
       },
       {
         label: { zh: '架构设计与硬性约束', en: 'Architecture & Constraints' },
         value: {
-          zh: 'Debian VPS + Vless 加密传输节点 + Systemd/Cron + Telegram Webhook。严格执行四核分工边界（Main / Ops / Innovate / Intel）与“常规成功绝对静默”原则，减少无效 Token 消耗，异常截断时才全量告警。',
-          en: 'Debian VPS + Vless encrypted node + Systemd/Cron + Telegram Webhook. Enforces quad-core separation (Main, Ops, Innovate, Intel) and zero-noise on routine success, firing full traces only on anomalies.',
+          zh: 'Debian VPS + Systemd/Cron + Telegram Webhook。任务按 Main / Ops / Innovate / Intel 四类分工；常规成功静默，异常时全量告警并附错误信息。',
+          en: 'Debian VPS + Systemd/Cron + Telegram Webhook. Jobs split into Main / Ops / Innovate / Intel; silent on routine success, full alerts with error details on anomalies.',
         },
       },
       {
@@ -201,73 +268,6 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
         value: {
           zh: '当前节点间主要通过本地文件系统与消息钩子协作，后续计划沉淀更统一的轻量跨节点事件总线。',
           en: 'Cores currently coordinate through filesystem state and webhook hooks; a unified lightweight event bus is planned.',
-        },
-      },
-    ],
-  },
-  {
-    id: 'afterimage',
-    index: '04',
-    tier: 'flagship',
-    diagramId: 'afterimage',
-    categories: ['linux', 'ai'],
-    title: {
-      zh: 'Afterimage (残影)',
-      en: 'Afterimage (Wayland Cognitive Telemetry)',
-    },
-    summary: {
-      zh: 'KDE Plasma 6 Wayland 原生认知轨迹与 AI 复盘引擎：KWin + 盲计数 evdev (<20MB RAM)，脱敏后驱动本地 Ollama/云端模型生成日报。',
-      en: 'Native KDE Plasma 6 Wayland telemetry & AI retrospective engine: KWin + blind evdev (<20MB RAM) feeding sanitized WAL snapshots to local Ollama or cloud LLMs.',
-    },
-    tags: ['Python', 'KWin 6', 'evdev', 'SQLite WAL', 'Ollama'],
-    miniFlow: [
-      { zh: 'KWin + 盲 evdev', en: 'KWin + Blind evdev' },
-      { zh: '正则脱敏 + WAL', en: 'Sanitize + WAL DB' },
-      { zh: 'AI 复盘 & Ask CLI', en: 'AI Digest & Ask' },
-    ],
-    links: [
-      {
-        label: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
-        url: 'https://github.com/lyf266/Afterimage',
-        kind: 'github',
-      },
-    ],
-    specs: [
-      {
-        label: { zh: '实测资源', en: 'Measured Footprint' },
-        value: {
-          zh: '守护进程常驻内存 <20MB RAM，CPU 占用 <0.1%，零截屏',
-          en: 'Daemon <20MB RAM, <0.1% CPU, zero screenshots',
-        },
-      },
-      {
-        label: { zh: '隐私与隔离', en: 'Privacy & Isolation' },
-        value: {
-          zh: '正则脱敏密钥 + 只读 /tmp 快照查询；指标属行为启发式，非医学测量',
-          en: 'Regex secret scrubbing + mode=ro /tmp snapshot; behavioral heuristics only, non-medical',
-        },
-      },
-    ],
-    detailRows: [
-      {
-        label: { zh: '核心痛点与问题', en: 'Core Problem' },
-        value: {
-          zh: '传统时间统计工具仅输出生硬时长数字且常依赖高耗能截屏，无法反映专注连续性、打断碎裂度与注意力残留成本。',
-          en: 'Conventional time trackers only report raw hour counts or rely on heavy screenshot polling without capturing focus streaks or context-switch fragmentation.',
-        },
-      },
-      {
-        label: { zh: '架构设计与硬性约束', en: 'Architecture & Constraints' },
-        value: {
-          zh: 'KWin 6 事件驱动脚本（5s 心跳，零截屏）+ Linux evdev 盲计数（只统计 KPM 击键速率与鼠标位移米数，绝不存键码坐标）+ 内存缓冲合并写入 SQLite WAL（定期 TRUNCATE）。分析前经正则剔除 API Key 与路径，通过 /tmp 只读副本隔离查询。',
-          en: 'Event-driven KWin 6 script (5s heartbeat, zero screenshots) + blind evdev counters (KPM & mouse meters only, zero keycodes) + buffered SQLite WAL with TRUNCATE checkpoints. Regex strips secrets/paths before analysis via read-only /tmp snapshots.',
-        },
-      },
-      {
-        label: { zh: '验证与边界声明', en: 'Verification & Disclaimer' },
-        value: {
-          zh: '仓库内建 65 项单元测试覆盖脱敏、会话聚类与只读快照隔离；支持 100% 本地 Ollama (qwen2.5:7b) 离线复盘。注：精力与疲劳指标严格属于行为数据启发式估算，绝非医学或心理临床测量。',
-          en: 'Backed by 65 unit tests covering sanitization, clustering, and snapshot isolation; supports 100% offline Ollama analysis. Note: focus/fatigue scores are behavioral heuristics only, not clinical or psychological measurements.',
         },
       },
     ],

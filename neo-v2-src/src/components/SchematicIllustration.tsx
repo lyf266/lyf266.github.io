@@ -739,7 +739,7 @@ function HermesSchematic({
         {zh ? '零噪音异常全量栈推送' : 'Anomaly full-trace push'}
       </text>
 
-      <g {...activeStyle(activeNodeId === 'hermes-vless')}>
+      <g {...activeStyle(activeNodeId === 'hermes-remote')}>
         <rect x="494" y="122" width="170" height="74" rx="10" />
       </g>
       <text
@@ -750,7 +750,7 @@ function HermesSchematic({
         fontWeight="600"
         fill="var(--ink)"
       >
-        VLESS + TLS
+        SSH / HTTPS
       </text>
       <text
         x="579"
@@ -760,7 +760,7 @@ function HermesSchematic({
         fontFamily="var(--font-mono)"
         fill="var(--muted)"
       >
-        {zh ? '抗审查加密管理链路' : 'Resilient encrypted link'}
+        {zh ? '远程管理链路' : 'Remote admin link'}
       </text>
     </svg>
   );
